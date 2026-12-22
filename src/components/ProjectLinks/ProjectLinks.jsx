@@ -1,14 +1,13 @@
 import React from "react";
-import "./ProjectLinks.css";
+import "../projectLanguages/ProjectLanguages.css"; // shared icon-list styles
 import { OverlayTrigger, Tooltip } from "react-bootstrap";
 
 function ProjectLinks(props) {
-  function openRepoinNewTab(url) {
-    var win = window.open(url, "_blank");
-    win.focus();
+  function openInNewTab(event, url) {
+    event.stopPropagation(); // don't also trigger the parent card's click
+    window.open(url, "_blank", "noopener,noreferrer");
   }
 
-  // console.log(props);
   return (
     <div>
       <div className="software-skills-main-div">
@@ -27,7 +26,7 @@ function ProjectLinks(props) {
                 <li
                   className="software-skill-inline-languages"
                   name={logo.skillName}
-                  onClick={() => openRepoinNewTab(logo.url)}
+                  onClick={(event) => openInNewTab(event, logo.url)}
                 >
                   <span
                     className="iconify"

@@ -4,18 +4,16 @@ import SocialMedia from "../../components/socialMedia/SocialMedia";
 import { socialMediaLinks } from "../../portfolio";
 import { greeting } from "../../portfolio";
 import { Fade } from "react-awesome-reveal";
-import { useHistory } from "react-router-dom";
 import FeelingProud from "./FeelingProud";
 import Handwave from "./Handwave";
 
 export default function Greeting(props) {
   const theme = props.theme;
-  const history = useHistory();
 
   const [buttonHoverStyle, setButtonHoverStyle] = React.useState({})
 
   return (
-    <Fade bottom duration={2000} distance="40px">
+    <Fade duration={2000} distance="40px">
       <div className="greet-main" id="greeting">
         <div className="greeting-main">
           <div className="greeting-text-div">

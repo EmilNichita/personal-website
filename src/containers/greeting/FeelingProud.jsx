@@ -404,7 +404,7 @@ function FeelingProud(props) {
               transform="rotate(-45)"
             />
           </g>
-          <g id="banana" transform="scale(0.08)" transform-origin="110 230">
+          <g id="banana" transform="scale(0.08)" transformOrigin="110 230">
             <path
               fill="#FFB95C"
               d="M442.985,346.293l-8.159,10.709l5.246,18.501c0,0-103.14,59.243-222.487-82.423

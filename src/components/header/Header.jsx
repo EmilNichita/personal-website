@@ -1,7 +1,7 @@
-import React, { useState } from "react";
+import React from "react";
 import "./Header.css";
 import { Fade } from "react-awesome-reveal";
-import { NavLink, Link } from "react-router-dom";
+import { NavLink } from "react-router-dom";
 import { greeting, settings } from "../../portfolio.jsx";
 import { CgSun } from "react-icons/cg/";
 import { HiMoon } from "react-icons/hi";
@@ -36,10 +36,10 @@ function Header(props) {
   const shadow_color = theme.name === "light" ? "#F7D774" : "#646464";
 
   return (
-    <Fade top duration={1000} distance="10px" direction="up">
+    <Fade duration={1000} distance="10px" direction="up">
       <div>
         <header className="header">
-          <NavLink to={link} tag={Link} className="logo">
+          <NavLink to={link} className="logo">
             <span style={{ color: theme.text }}></span>
             <span className="logo-name" style={{ color: theme.text }}>
               {greeting.logo_name}
@@ -55,7 +55,6 @@ function Header(props) {
               <NavLink
                 className="homei"
                 to="/home"
-                tag={Link}
                 activeStyle={{ fontWeight: "bold" }}
                 style={{ color: theme.text }}
               >
@@ -66,7 +65,6 @@ function Header(props) {
               <NavLink
                 className="ec"
                 to="/education"
-                tag={Link}
                 activeStyle={{ fontWeight: "bold" }}
                 style={{ color: theme.text }}
               >
@@ -77,7 +75,6 @@ function Header(props) {
               <NavLink
                 className="xp"
                 to="/experience"
-                tag={Link}
                 activeStyle={{ fontWeight: "bold" }}
                 style={{ color: theme.text }}
               >
@@ -88,7 +85,6 @@ function Header(props) {
               <NavLink
                 className="projects"
                 to="/projects"
-                tag={Link}
                 activeStyle={{ fontWeight: "bold" }}
                 style={{ color: theme.text }}
               >

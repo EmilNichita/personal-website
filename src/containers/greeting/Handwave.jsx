@@ -1,5 +1,4 @@
 import React from "react";
-import "./Handwave.css";
 
 function Handwave(props) {
   const theme = props.theme;
@@ -11,9 +10,6 @@ function Handwave(props) {
       viewBox="115 80 100 110"
       shapeRendering="geometricPrecision"
       textRendering="geometricPrecision"
-      project-id="a8fce133f591490a82eb5655cf88c6c5"
-      export-id="c85ab6aaf52742658ca5fbed57075c1e"
-      cached="false"
     >
       <rect
         width="13.483146"

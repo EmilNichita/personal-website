@@ -10,13 +10,9 @@ const greeting = {
   title: "Hello World! ",
   title2: "Emil Nichita",
   logo_name: "emil_n()",
-  nickname: "emil",
   full_name: "Emil Nichita",
   subTitle:
     ", and I'm an ML Researcher and Engineer. Feel free to browse around, and learn more about what I do!",
-  resumeLink:
-    "https://drive.google.com/file/d/1J-6kMaW67JG_AU9rzYwlGCZjge-Nzkhl/view?usp=sharing",
-  mail: "mailto:doaremil@gmail.com",
 };
 
 const socialMediaLinks = {
@@ -359,11 +355,9 @@ const degrees = {
 // Experience Page
 const experience = {
   title: "Experience",
-  subtitle: "Work, Internship and Volunteership",
   description:
     `Feel free to browse through my former employers, summing up 
     to about 5 and a half years of software development, machine learning research and engineering!`,
-  header_image_path: "experience.svg",
   sections: [
     {
       title: "Work Experience",
@@ -465,7 +459,6 @@ const projectsHeader = {
   title: "Projects",
   description:
     "A list of projects I have worked on, and open sourced, coming soon!",
-  avatar_image_path: "projects_image.svg",
 };
 
 const projects = {

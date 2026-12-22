@@ -14,7 +14,7 @@ function Experience(props) {
     <div className="experience-main">
       <Header theme={theme} setTheme={props.setTheme} />
       <div className="basic-experience">
-        <Fade bottom duration={2000} distance="40px">
+        <Fade duration={2000} distance="40px">
           <div className="experience-heading-div">
             <div className="experience-heading-img-div">
               <ExperienceImg theme={theme} />

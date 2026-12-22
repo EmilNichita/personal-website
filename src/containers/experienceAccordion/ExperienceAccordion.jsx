@@ -22,19 +22,17 @@ function ExperienceAccordion(props) {
       onMouseOut={() => setAccordionHoverStyle({})}
     >
       <ThemeProvider theme={theme.name === "light" ? LightTheme : DarkTheme}>
-        <Accordion onChange={({ expanded }) => console.log(expanded)}>
-          {props.sections.map((section, idx) => {
+        <Accordion>
+          {props.sections.map((section) => {
             return (
               <Panel
                 className="accord-panel"
                 title={section["title"]}
                 key={section["title"]}
               >
-                {section["experiences"].map((experience, second_idx) => {
-                  return (
-                    <ExperienceCard key={second_idx} experience={experience} theme={theme} />
-                  );
-                })}
+                {section["experiences"].map((experience, idx) => (
+                  <ExperienceCard key={idx} experience={experience} theme={theme} />
+                ))}
               </Panel>
             );
           })}

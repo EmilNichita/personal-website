@@ -5,10 +5,7 @@
 .basic-education {
   margin-left: 5%;
   margin-right: 5%;
-}
-
-.coming-soon {
-  text-align: center;
+  padding-bottom: 5rem;
 }
 
 .heading-div {
@@ -40,12 +37,6 @@
   line-height: 1.1;
   text-align: center;
   margin-top: 100px;
-}
-
-.heading-sub-text {
-  font-size: 30px;
-  font-family: "Open Sans";
-  text-align: center;
 }
 
 @media (max-width: 1380px) {

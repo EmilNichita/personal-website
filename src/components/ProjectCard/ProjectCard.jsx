@@ -6,13 +6,12 @@ import { Fade } from "react-awesome-reveal";
 
 export default function ProjectCard({ repo, theme }) {
   function openRepoinNewTab(url) {
-    const win = window.open(url, "_blank");
-    if (win) win.focus();
+    window.open(url, "_blank", "noopener,noreferrer");
   }
 
   return (
     <div>
-      <Fade bottom duration={2000} distance="40px">
+      <Fade duration={2000} distance="40px">
         <div
           className="project-card"
           onClick={() => openRepoinNewTab(repo.url)}

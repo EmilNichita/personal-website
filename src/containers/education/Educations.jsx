@@ -2,7 +2,6 @@ import React from "react";
 import "./Educations.css";
 import DegreeCard from "../../components/degreeCard/DegreeCard.jsx";
 import { degrees } from "../../portfolio.jsx";
-import { Fade } from "react-awesome-reveal";
 
 function Educations(props) {
   const theme = props.theme;

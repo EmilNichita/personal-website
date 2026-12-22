@@ -8,11 +8,10 @@ function DegreeCard(props) {
 
   const [logoHoverStyle, setLogoHoverStyle] = React.useState({})
   const [degreeTextHoverStyle, setDegreeTextHoverStyle] = React.useState({})
-  const [websiteHoverStyle, setWebsiteHoverStyle] = React.useState({})
 
   return (
     <div className="degree-card">
-      <Fade left duration={2000}>
+      <Fade direction="left" duration={2000}>
         <div
           className="degree-card-img"
           style={{
@@ -35,13 +34,13 @@ function DegreeCard(props) {
                 maxHeight: "100%",
                 transform: degree.logo_style?.transform || "none",
               }}
-              src={`assets/images/${degree.logo_path}`}
+              src={`${import.meta.env.BASE_URL}assets/images/${degree.logo_path}`}
               alt={degree.alt_name}
             />
           </a>
         </div>
       </Fade>
-      <Fade right duration={2000} distance="40px" style={{width: "100%"}}>
+      <Fade direction="right" duration={2000} distance="40px" style={{width: "100%"}}>
         <div
           className="degree-card-body"
           style={{

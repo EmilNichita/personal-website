@@ -24,7 +24,7 @@ function ExperienceCard(props) {
       <div className="experience-card-logo-div">
         <img
           className="experience-card-logo"
-          src={`assets/images/${experience["logo_path"]}`}
+          src={`${import.meta.env.BASE_URL}assets/images/${experience["logo_path"]}`}
           alt=""
         />
       </div>
