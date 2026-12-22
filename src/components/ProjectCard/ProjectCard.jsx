@@ -15,7 +15,6 @@ export default function ProjectCard({ repo, theme }) {
       <Fade bottom duration={2000} distance="40px">
         <div
           className="project-card"
-          key={repo.id}
           onClick={() => openRepoinNewTab(repo.url)}
           style={{
             backgroundColor: theme.projectCard,

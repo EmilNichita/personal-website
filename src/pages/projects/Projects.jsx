@@ -37,9 +37,9 @@ function Projects(props) {
         </Fade>
       </div>
       <div className="repo-cards-div-main">
-        {projects.data.map((repo) => {
-          return <ProjectCard repo={repo} theme={theme} />;
-        })}
+        {projects.data.map((repo) => (
+          <ProjectCard key={repo.id} repo={repo} theme={theme} />
+        ))}
       </div>
       <br />
       <br />

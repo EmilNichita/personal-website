@@ -1,16 +1,11 @@
 import React, { useEffect, useRef } from "react";
 
-function choose(choices) {
-  var index = Math.floor(Math.random() * choices.length);
-  return choices[index];
-}
-
 const BinaryTrailCursor = ({
-  maxDistance,
-  particleSize,
-  particleSpeedModifier,
-  particleSpeedOffset,
-  particleCreationTime,
+  maxDistance = 40,
+  particleSize = 4,
+  particleSpeedModifier = 0.5,
+  particleSpeedOffset = 0.1,
+  particleCreationTime = 4,
 }) => {
   const canvasRef = useRef(null);
 
@@ -19,37 +14,28 @@ const BinaryTrailCursor = ({
     const ctx = canvas.getContext("2d");
 
     let particles = [];
-    // const devicePixelRatio = window.devicePixelRatio || 1;
-
-    canvas.width = window.innerWidth;
-    canvas.height = window.innerHeight;
-    // ctx.scale(devicePixelRatio, devicePixelRatio);
-
     let hue = 0;
-    let particleCreationDelay = 0;
+    let moveCount = 0;
+    let frame;
 
-    const createParticle = (x, y) => {
-      const size = particleSize;
-      const color = `hsl(${hue},40%,80%)`;
-      const speedX =
-        Math.random() * particleSpeedModifier - particleSpeedOffset;
-      const speedY =
-        Math.random() * particleSpeedModifier - particleSpeedOffset;
-
-      return { x, y, size, color, speedX, speedY };
+    // Keep the backing store in sync with the displayed size (and the
+    // device pixel ratio) so drawing coordinates match CSS pixels exactly.
+    const resize = () => {
+      const dpr = window.devicePixelRatio || 1;
+      canvas.width = Math.round(window.innerWidth * dpr);
+      canvas.height = Math.round(window.innerHeight * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     };
-    const connectParticles = () => {
-      //these two for loops are used for comparing
-      for (let i = 0; i < particles.length; i++) {
-        for (let j = i; j < particles.length; j++) {
-          //calculating the distance between the two particles
-          const dx = particles[i].x - particles[j].x;
-          const dy = particles[i].y - particles[j].y;
-          const distance = Math.hypot(dx, dy);
 
+    const connectParticles = () => {
+      for (let i = 0; i < particles.length; i++) {
+        for (let j = i + 1; j < particles.length; j++) {
+          const distance = Math.hypot(
+            particles[i].x - particles[j].x,
+            particles[i].y - particles[j].y
+          );
           if (distance <= maxDistance) {
-            const opacity = 1 - distance / maxDistance; //this is used to calculate the opacity of the line farthest away leseser opacity
-            ctx.globalAlpha = opacity;
+            ctx.globalAlpha = 1 - distance / maxDistance;
             ctx.strokeStyle = particles[i].color;
             ctx.beginPath();
             ctx.moveTo(particles[i].x, particles[i].y);
@@ -58,48 +44,57 @@ const BinaryTrailCursor = ({
           }
         }
       }
+      ctx.globalAlpha = 1;
     };
-    const animate = () => {
-      requestAnimationFrame(animate);
 
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
+    const animate = () => {
+      frame = requestAnimationFrame(animate);
+      ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
       hue = (hue + 1) % 256;
       connectParticles();
-      particles.forEach((particle, index) => {
-        particle.x += particle.speedX;
-        particle.y += particle.speedY;
-        particle.size -= particleSize / 200;
-        if (particle.size <= 0.3) {
-          particles.splice(index, 1);
-        }
 
-        ctx.fillStyle = particle.color;
+      particles = particles.filter((p) => p.size > 0.3);
+      for (const p of particles) {
+        p.x += p.speedX;
+        p.y += p.speedY;
+        p.size -= particleSize / 200;
+        ctx.fillStyle = p.color;
         ctx.beginPath();
-        ctx.arc(particle.x, particle.y, particle.size, 0, Math.PI * 2);
+        ctx.arc(p.x, p.y, Math.max(p.size, 0), 0, Math.PI * 2);
         ctx.fill();
-      });
-    };
-
-    animate();
-    const handleMouseMove = (event) => {
-      const rect = canvas.getBoundingClientRect();
-
-      particleCreationDelay += 1;
-      if (particleCreationDelay > particleCreationTime) {
-        const x = event.clientX - rect.left;
-        const y = event.clientY - rect.top;
-
-        particles.push(createParticle(x, y));
-        particleCreationDelay = 0;
       }
     };
 
+    const handleMouseMove = (event) => {
+      if (++moveCount <= particleCreationTime) return;
+      moveCount = 0;
+      particles.push({
+        x: event.clientX,
+        y: event.clientY,
+        size: Number(particleSize),
+        color: `hsl(${hue},40%,80%)`,
+        speedX: Math.random() * particleSpeedModifier - particleSpeedOffset,
+        speedY: Math.random() * particleSpeedModifier - particleSpeedOffset,
+      });
+    };
+
+    resize();
+    animate();
+    window.addEventListener("resize", resize);
     window.addEventListener("mousemove", handleMouseMove);
 
     return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("resize", resize);
       window.removeEventListener("mousemove", handleMouseMove);
     };
-  }, [devicePixelRatio]);
+  }, [
+    maxDistance,
+    particleSize,
+    particleSpeedModifier,
+    particleSpeedOffset,
+    particleCreationTime,
+  ]);
 
   return <canvas ref={canvasRef} className="canvas" />;
 };

@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState } from "react";
 import "./App.css";
 import { ThemeProvider } from "styled-components";
 import { GlobalStyles } from "./global.jsx";
@@ -15,11 +15,11 @@ function App() {
       <>
         <GlobalStyles />
         <BinaryTrailCursor
-          maxDistance="40"
-          particleSize="4"
-          particleSpeedModifier="0.5"
-          particleSpeedOffset="0.1"
-          particleCreationTime="4"
+          maxDistance={40}
+          particleSize={4}
+          particleSpeedModifier={0.5}
+          particleSpeedOffset={0.1}
+          particleCreationTime={4}
         />
         <Main theme={themes[theme]} setTheme={setTheme} />
       </>

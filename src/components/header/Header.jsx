@@ -10,7 +10,7 @@ function Header(props) {
 
   const { theme, setTheme } = props; // Destructure props
 
-  const link = settings.isSplash ? "/splash" : "home";
+  const link = settings.isSplash ? "/splash" : "/home";
 
   function changeTheme() {
     const newTheme = theme.name === "light" ? "dark" : "light";
