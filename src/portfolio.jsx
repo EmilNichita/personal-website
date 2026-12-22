@@ -356,22 +356,6 @@ const degrees = {
   ],
 };
 
-const achievements = {
-  achievements: [
-    // {
-    //   title: "M0001: MongoDB Basics",
-    //   subtitle: "MongoDB University",
-    //   logo_path: "mongo.png",
-    //   achievement_link:
-    //     "https://drive.google.com/file/d/12se6bMep48WXA1PlizTBAgCnW0GXM6wq/view?usp=sharing",
-    //   alt_name: "MongoDB University",
-    //   // color_code: "#2AAFED",
-    //   color_code: "#47A048",
-    // },
-    
-  ],
-};
-
 // Experience Page
 const experience = {
   title: "Experience",
@@ -484,18 +468,6 @@ const projectsHeader = {
   avatar_image_path: "projects_image.svg",
 };
 
-// Papers Page
-const papersPageData = {
-  introSection: {
-    title: "Papers",
-    profile_image_path: "todo.jpg",
-    description:
-      "Below are some of the papers and posters I contributed to. Coming soon! ",
-  },
-};
-
-const papers = {};
-
 const projects = {
   data: [
     {
@@ -570,10 +542,7 @@ export {
   socialMediaLinks,
   skills,
   degrees,
-  achievements,
   experience,
   projectsHeader,
-  papersPageData,
-  papers,
   projects,
 };

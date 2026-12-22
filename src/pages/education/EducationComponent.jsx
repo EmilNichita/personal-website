@@ -2,7 +2,6 @@ import React from "react";
 import Header from "../../components/header/Header";
 import Footer from "../../components/footer/Footer";
 import Educations from "../../containers/education/Educations";
-import Achievements from "../../containers/achievements/Achievements";
 import EducationImg from "./EducationImg";
 import "./EducationComponent.css";
 import { Fade } from "react-awesome-reveal";
@@ -22,7 +21,7 @@ function Education(props) {
             </div>
             <div className="heading-text-div">
               <h1 className="heading-text" style={{ color: theme.text }}>
-                Education and Achievements
+                Education
               </h1>
               <p
                 className="experience-header-detail-text subTitle"
@@ -34,8 +33,6 @@ function Education(props) {
           </div>
         </Fade>
         <Educations theme={props.theme} />
-        <Achievements theme={props.theme} />
-        <h3 className="coming-soon"> *Coming soon!* </h3>
       </div>
       <Footer theme={props.theme} />
     </div>

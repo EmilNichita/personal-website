@@ -4,7 +4,6 @@ import Home from "../pages/home/HomeComponent";
 import Splash from "../pages/splash/Splash";
 import Education from "../pages/education/EducationComponent";
 import Experience from "../pages/experience/Experience";
-import Papers from "../pages/papers/PapersComponent";
 import Projects from "../pages/projects/Projects";
 import { settings } from "../portfolio.jsx";
 
@@ -12,7 +11,6 @@ const pages = [
   { path: "/home", component: Home },
   { path: "/experience", component: Experience },
   { path: "/education", component: Education },
-  { path: "/papers", component: Papers },
   { path: "/projects", component: Projects },
 ];
 

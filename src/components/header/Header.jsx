@@ -95,17 +95,6 @@ function Header(props) {
                 Projects
               </NavLink>
             </li>
-            <li>
-              <NavLink
-                className="cr"
-                to="/papers"
-                tag={Link}
-                activeStyle={{ fontWeight: "bold" }}
-                style={{ color: theme.text }}
-              >
-                Papers
-              </NavLink>
-            </li>
             <button
               className={`theme-button ${
                 theme.name === "light" ? "theme-light" : "theme-dark"
