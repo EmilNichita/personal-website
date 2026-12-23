@@ -6,7 +6,7 @@ import { greeting } from "../../portfolio.jsx";
 export default function Footer(props) {
   return (
     <div className="footer-div">
-      <Fade>
+      <Fade triggerOnce>
         <p className="footer-text" style={{ color: props.theme.secondaryText }}>
           Made by {greeting.title2}
         </p>

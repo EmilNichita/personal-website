@@ -1,4 +1,3 @@
-import React from "react";
 import "./DegreeCard.css";
 import { Fade } from "react-awesome-reveal";
 
@@ -6,22 +5,12 @@ function DegreeCard(props) {
   const degree = props.degree;
   const theme = props.theme;
 
-  const [logoHoverStyle, setLogoHoverStyle] = React.useState({})
-  const [degreeTextHoverStyle, setDegreeTextHoverStyle] = React.useState({})
 
   return (
     <div className="degree-card">
-      <Fade direction="left" duration={2000}>
+      <Fade triggerOnce direction="left" duration={2000}>
         <div
           className="degree-card-img"
-          style={{
-            border: `3px solid ${theme.accentColor}`,
-            ...logoHoverStyle,
-          }}
-          onMouseOver={() => setLogoHoverStyle({
-            boxShadow: `0 2px 10px ${theme.accentColor}`,
-          })}
-          onMouseOut={() => setLogoHoverStyle({})}
         >
           <a 
           href={degree.website_link}
@@ -40,20 +29,9 @@ function DegreeCard(props) {
           </a>
         </div>
       </Fade>
-      <Fade direction="right" duration={2000} distance="40px" style={{width: "100%"}}>
+      <Fade triggerOnce direction="right" duration={2000} distance="40px" style={{width: "100%"}}>
         <div
           className="degree-card-body"
-          style={{
-            borderBottom: `1px solid ${theme.accentColor}`,
-            borderLeft: `1px solid ${theme.accentColor}`,
-            borderRight: `1px solid ${theme.accentColor}`,
-            boxShadow: `0px 1px 5px ${theme.accentColor}`,
-            ...degreeTextHoverStyle,
-          }}
-          onMouseOver={() => setDegreeTextHoverStyle({
-            boxShadow: `0 2px 10px ${theme.accentColor}`,
-          })}
-          onMouseOut={() => setDegreeTextHoverStyle({})}
         >
           <div
             className="body-header"

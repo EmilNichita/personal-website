@@ -1,28 +1,31 @@
-import React from "react";
 import ProjectLanguages from "../projectLanguages/ProjectLanguages";
 import ProjectLinks from "../ProjectLinks/ProjectLinks";
 import "./ProjectCard.css";
 import { Fade } from "react-awesome-reveal";
 
 export default function ProjectCard({ repo, theme }) {
-  function openRepoinNewTab(url) {
-    window.open(url, "_blank", "noopener,noreferrer");
-  }
-
   return (
     <div>
-      <Fade duration={2000} distance="40px">
+      <Fade triggerOnce duration={2000} distance="40px">
         <div
           className="project-card"
-          onClick={() => openRepoinNewTab(repo.url)}
           style={{
             backgroundColor: theme.projectCard,
             boxShadow: `0px 10px 30px -15px rgba(0, 0, 0, 0.2)`,
           }}
         >
           <div className="repo-name-div">
-            <p className="repo-name" style={{ color: theme.text }}>
-              {repo.name}
+            <p className="repo-name">
+              {/* The ::after of this link covers the whole card. */}
+              <a
+                className="repo-link"
+                href={repo.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                style={{ color: theme.text }}
+              >
+                {repo.name}
+              </a>
             </p>
           </div>
           <p className="repo-description" style={{ color: theme.text }}>

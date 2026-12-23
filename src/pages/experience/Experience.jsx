@@ -1,6 +1,4 @@
 import React from "react";
-import Header from "../../components/header/Header.jsx";
-import Footer from "../../components/footer/Footer.jsx";
 import ExperienceAccordion from "../../containers/experienceAccordion/ExperienceAccordion.jsx";
 import "./Experience.css";
 import { experience } from "../../portfolio.jsx";
@@ -12,9 +10,8 @@ function Experience(props) {
   // console.log(props.setTheme);
   return (
     <div className="experience-main">
-      <Header theme={theme} setTheme={props.setTheme} />
       <div className="basic-experience">
-        <Fade duration={2000} distance="40px">
+        <Fade triggerOnce duration={2000} distance="40px">
           <div className="experience-heading-div">
             <div className="experience-heading-img-div">
               <ExperienceImg theme={theme} />
@@ -37,7 +34,6 @@ function Experience(props) {
         </Fade>
       </div>
       <ExperienceAccordion sections={experience["sections"]} theme={theme} />
-      <Footer theme={props.theme} onToggle={props.onToggle} />
     </div>
   );
 }

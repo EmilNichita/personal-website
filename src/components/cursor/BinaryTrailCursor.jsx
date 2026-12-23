@@ -1,4 +1,4 @@
-import React, { useEffect, useRef } from "react";
+import { useEffect, useRef } from "react";
 
 const BinaryTrailCursor = ({
   maxDistance = 40,
@@ -10,13 +10,19 @@ const BinaryTrailCursor = ({
   const canvasRef = useRef(null);
 
   useEffect(() => {
+    // Skip touch screens (no hovering pointer) and visitors who prefer less motion.
+    const enabled =
+      window.matchMedia("(pointer: fine)").matches &&
+      !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!enabled) return;
+
     const canvas = canvasRef.current;
     const ctx = canvas.getContext("2d");
 
     let particles = [];
     let hue = 0;
     let moveCount = 0;
-    let frame;
+    let frame = null;
 
     // Keep the backing store in sync with the displayed size (and the
     // device pixel ratio) so drawing coordinates match CSS pixels exactly.
@@ -47,8 +53,9 @@ const BinaryTrailCursor = ({
       ctx.globalAlpha = 1;
     };
 
+    // The loop only runs while there is something to draw.
     const animate = () => {
-      frame = requestAnimationFrame(animate);
+      frame = null;
       ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
       hue = (hue + 1) % 256;
       connectParticles();
@@ -63,6 +70,14 @@ const BinaryTrailCursor = ({
         ctx.arc(p.x, p.y, Math.max(p.size, 0), 0, Math.PI * 2);
         ctx.fill();
       }
+
+      if (particles.length > 0 && !document.hidden) {
+        frame = requestAnimationFrame(animate);
+      }
+    };
+
+    const start = () => {
+      if (frame === null) frame = requestAnimationFrame(animate);
     };
 
     const handleMouseMove = (event) => {
@@ -76,16 +91,18 @@ const BinaryTrailCursor = ({
         speedX: Math.random() * particleSpeedModifier - particleSpeedOffset,
         speedY: Math.random() * particleSpeedModifier - particleSpeedOffset,
       });
+      start();
     };
 
     resize();
-    animate();
     window.addEventListener("resize", resize);
+    document.addEventListener("visibilitychange", start);
     window.addEventListener("mousemove", handleMouseMove);
 
     return () => {
-      cancelAnimationFrame(frame);
+      if (frame !== null) cancelAnimationFrame(frame);
       window.removeEventListener("resize", resize);
+      document.removeEventListener("visibilitychange", start);
       window.removeEventListener("mousemove", handleMouseMove);
     };
   }, [
@@ -96,7 +113,7 @@ const BinaryTrailCursor = ({
     particleCreationTime,
   ]);
 
-  return <canvas ref={canvasRef} className="canvas" />;
+  return <canvas ref={canvasRef} className="canvas" aria-hidden="true" />;
 };
 
 export default BinaryTrailCursor;

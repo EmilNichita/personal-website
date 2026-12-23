@@ -1,26 +1,69 @@
 .experience-accord {
   margin: 50px;
+  border: 2px solid var(--accent-color);
   border-radius: 5px;
-  background-color: #1d1d1d;
-  border: 0.1px solid rgba(211, 211, 211, 0.397);
-  transition: all 0.2s ease-in-out;
+  background-color: var(--body);
+  transition: box-shadow 0.2s ease-in-out;
 }
 
 .experience-accord:hover {
-  color: rgba(255, 255, 255, 1);
-  box-shadow: 0 5px 15px #e2405f;
+  box-shadow: 0 2px 10px var(--accent-color);
 }
 
 .accord-panel {
   font-family: "Open Sans";
 }
 
-.accord {
-  background-color: black;
+.accord-panel + .accord-panel {
+  border-top: 1px solid var(--secondary-text);
+}
+
+.accord-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 24px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  cursor: pointer;
+  list-style: none;
+}
+
+.accord-title::-webkit-details-marker {
+  display: none;
+}
+
+.accord-title::after {
+  content: "";
+  width: 9px;
+  height: 9px;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(45deg);
+  transition: transform 0.2s ease-in-out;
+}
+
+.accord-panel[open] > .accord-title::after {
+  transform: rotate(-135deg);
+}
+
+.accord-title:focus-visible {
+  outline: 2px solid var(--accent-color);
+  outline-offset: -2px;
+}
+
+.accord-content {
+  padding: 8px 24px 4px;
 }
 
 @media (max-width: 768px) {
   .experience-accord {
     margin: 20px;
+  }
+
+  .accord-title,
+  .accord-content {
+    padding-left: 14px;
+    padding-right: 14px;
   }
 }

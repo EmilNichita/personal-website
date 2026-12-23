@@ -1,6 +1,4 @@
 import React from "react";
-import Header from "../../components/header/Header";
-import Footer from "../../components/footer/Footer";
 import Educations from "../../containers/education/Educations";
 import EducationImg from "./EducationImg";
 import "./EducationComponent.css";
@@ -12,9 +10,8 @@ function Education(props) {
   // console.log(props.setTheme);
   return (
     <div className="education-main">
-      <Header theme={props.theme} setTheme={props.setTheme} />
       <div className="basic-education">
-        <Fade duration={2000} distance="40px">
+        <Fade triggerOnce duration={2000} distance="40px">
           <div className="heading-div">
             <div className="heading-img-div">
               <EducationImg theme={theme} />
@@ -34,7 +31,6 @@ function Education(props) {
         </Fade>
         <Educations theme={props.theme} />
       </div>
-      <Footer theme={props.theme} />
     </div>
   );
 }

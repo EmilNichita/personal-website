@@ -10,10 +10,8 @@ import Handwave from "./Handwave";
 export default function Greeting(props) {
   const theme = props.theme;
 
-  const [buttonHoverStyle, setButtonHoverStyle] = React.useState({})
-
   return (
-    <Fade duration={2000} distance="40px">
+    <Fade triggerOnce duration={2000} distance="40px">
       <div className="greet-main" id="greeting">
         <div className="greeting-main">
           <div className="greeting-text-div">
@@ -36,22 +34,12 @@ export default function Greeting(props) {
               </p>
               <SocialMedia />
               <div className="portfolio-repo-btn-div">
-                <button
+                <a
                   className="button contact-button"
-                  style={{
-                    backgroundColor: theme.accentColor,
-                    ...buttonHoverStyle,
-                  }}
-                  onMouseOver={() => setButtonHoverStyle({
-                    boxShadow: `0 2px 10px ${theme.accentColor}`,
-                  })}
-                  onMouseOut={() => setButtonHoverStyle({})}
-                  onClick={() => {
-                    window.location.href = `mailto:${socialMediaLinks.gmail}`
-                  }}
+                  href={`mailto:${socialMediaLinks.gmail}`}
                 >
                   Contact Me
-                </button>
+                </a>
               </div>
             </div>
           </div>

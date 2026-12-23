@@ -1,0 +1,6 @@
+/* Icon links sit above the card's stretched title link. */
+.project-links a {
+  position: relative;
+  z-index: 1;
+  color: inherit;
+}

@@ -36,17 +36,15 @@ function Header(props) {
   const shadow_color = theme.name === "light" ? "#F7D774" : "#646464";
 
   return (
-    <Fade duration={1000} distance="10px" direction="up">
+    <Fade triggerOnce duration={1000} distance="10px" direction="up">
       <div>
         <header className="header">
           <NavLink to={link} className="logo">
-            <span style={{ color: theme.text }}></span>
             <span className="logo-name" style={{ color: theme.text }}>
               {greeting.logo_name}
             </span>
-            <span style={{ color: theme.text }}></span>
           </NavLink>
-          <input className="menu-btn" type="checkbox" id="menu-btn" />
+          <input className="menu-btn" type="checkbox" id="menu-btn" aria-label="Toggle navigation menu" />
           <label className="menu-icon" htmlFor="menu-btn">
             <span className="navicon"></span>
           </label>
@@ -91,15 +89,21 @@ function Header(props) {
                 Projects
               </NavLink>
             </li>
-            <button
-              className={`theme-button ${
-                theme.name === "light" ? "theme-light" : "theme-dark"
-              }`}
-              style={{ "--shadow-color": shadow_color }}
-              onClick={changeTheme}
-            >
-              {icon}
-            </button>
+            <li>
+              <button
+                type="button"
+                className={`theme-button ${
+                  theme.name === "light" ? "theme-light" : "theme-dark"
+                }`}
+                style={{ "--shadow-color": shadow_color }}
+                onClick={changeTheme}
+                aria-label={`Switch to ${
+                  theme.name === "light" ? "dark" : "light"
+                } theme`}
+              >
+                {icon}
+              </button>
+            </li>
           </ul>
         </header>
       </div>

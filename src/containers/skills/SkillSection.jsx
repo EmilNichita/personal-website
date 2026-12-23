@@ -22,14 +22,14 @@ function SkillSection(props) {
         if (index % 2 === 0) {
           return (
             <div className="skills-main-div" key={`skill-block-${index}`}>
-              <Fade direction="left" duration={2000}>
+              <Fade triggerOnce direction="left" duration={2000}>
                 <div className="skills-image-div">
                   <GetSkillSvg fileName={skill.fileName} theme={theme} />
                 </div>
               </Fade>
 
               <div className="skills-text-div">
-                <Fade direction="right" duration={1000}>
+                <Fade triggerOnce direction="right" duration={1000}>
                   <h1
                     className="skills-heading"
                     style={{
@@ -42,10 +42,10 @@ function SkillSection(props) {
                     {skill.title}
                   </h1>
                 </Fade>
-                <Fade direction="right" duration={1500}>
+                <Fade triggerOnce direction="right" duration={1500}>
                   <SoftwareSkill logos={skill.softwareSkills} />
                 </Fade>
-                <Fade direction="right" duration={2000}>
+                <Fade triggerOnce direction="right" duration={2000}>
                   <div>
                     {skill.skills.map((skillSentence, sentenceIndex) => (
                       <p
@@ -65,15 +65,15 @@ function SkillSection(props) {
           return (
             <div className="skills-main-div" key={`skill-block-${index}`}>
               <div className="skills-text-div">
-                <Fade direction="left" duration={1000}>
+                <Fade triggerOnce direction="left" duration={1000}>
                   <h1 className="skills-heading" style={{ color: theme.text }}>
                     {skill.title}
                   </h1>
                 </Fade>
-                <Fade direction="left" duration={1500}>
+                <Fade triggerOnce direction="left" duration={1500}>
                   <SoftwareSkill logos={skill.softwareSkills} />
                 </Fade>
-                <Fade direction="left" duration={2000}>
+                <Fade triggerOnce direction="left" duration={2000}>
                   <div>
                     {skill.skills.map((skillSentence, sentenceIndex) => (
                       <p
@@ -87,7 +87,7 @@ function SkillSection(props) {
                   </div>
                 </Fade>
               </div>
-              <Fade direction="right" duration={2000}>
+              <Fade triggerOnce direction="right" duration={2000}>
                 <div className="skills-image-div">
                   <GetSkillSvg fileName={skill.fileName} theme={theme} />
                 </div>

@@ -4,6 +4,13 @@
   border-radius: 10px;
   display: flex;
   flex-direction: row;
+  border: 1px solid var(--accent-color);
+  background-color: var(--image-dark);
+  transition: box-shadow 0.2s ease-in-out;
+}
+
+.experience-card:hover {
+  box-shadow: 0 2px 10px var(--accent-color);
 }
 
 .experience-card-logo-div {

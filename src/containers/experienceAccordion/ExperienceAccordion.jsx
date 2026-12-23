@@ -1,43 +1,20 @@
-import React from "react";
 import ExperienceCard from "../../components/experienceCard/ExperienceCard.jsx";
 import "./ExperienceAccordion.css";
-import { Accordion, Panel } from "baseui/accordion";
-import { DarkTheme, LightTheme, ThemeProvider } from "baseui";
 
-function ExperienceAccordion(props) {
-  const theme = props.theme;
-
-  const [accordionHoverStyle, setAccordionHoverStyle] = React.useState({})
-
+// Native <details> gives keyboard support and open/close state for free.
+function ExperienceAccordion({ sections, theme }) {
   return (
-    <div 
-      className="experience-accord"
-      style={{
-        border: `2px solid ${theme.accentColor}`,
-        ...accordionHoverStyle,
-      }}
-      onMouseOver={() => setAccordionHoverStyle({
-        boxShadow: `0 2px 10px ${theme.accentColor}`,
-      })}
-      onMouseOut={() => setAccordionHoverStyle({})}
-    >
-      <ThemeProvider theme={theme.name === "light" ? LightTheme : DarkTheme}>
-        <Accordion>
-          {props.sections.map((section) => {
-            return (
-              <Panel
-                className="accord-panel"
-                title={section["title"]}
-                key={section["title"]}
-              >
-                {section["experiences"].map((experience, idx) => (
-                  <ExperienceCard key={idx} experience={experience} theme={theme} />
-                ))}
-              </Panel>
-            );
-          })}
-        </Accordion>
-      </ThemeProvider>
+    <div className="experience-accord">
+      {sections.map((section) => (
+        <details className="accord-panel" key={section.title}>
+          <summary className="accord-title">{section.title}</summary>
+          <div className="accord-content">
+            {section.experiences.map((experience, idx) => (
+              <ExperienceCard key={idx} experience={experience} theme={theme} />
+            ))}
+          </div>
+        </details>
+      ))}
     </div>
   );
 }

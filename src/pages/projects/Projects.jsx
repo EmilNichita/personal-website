@@ -1,6 +1,4 @@
 import React from "react";
-import Header from "../../components/header/Header.jsx";
-import Footer from "../../components/footer/Footer.jsx";
 import ProjectCard from "../../components/ProjectCard/ProjectCard.jsx";
 import { Fade } from "react-awesome-reveal";
 import { projectsHeader, projects } from "../../portfolio.jsx";
@@ -12,9 +10,8 @@ function Projects(props) {
 
   return (
     <div className="projects-main">
-      <Header theme={theme} setTheme={props.setTheme} />
       <div className="basic-projects">
-        <Fade duration={2000} distance="40px">
+        <Fade triggerOnce duration={2000} distance="40px">
           <div className="projects-heading-div">
             <div className="projects-heading-img-div">
               <ProjectsImg theme={theme} />
@@ -54,7 +51,6 @@ function Projects(props) {
       </a>
       <br />
       <br />
-      <Footer theme={props.theme} onToggle={props.onToggle} />
     </div>
   );
 }

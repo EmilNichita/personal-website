@@ -98,12 +98,21 @@
   margin-right: 50px;
   transition: all 0.2s ease-in-out;
   overflow: hidden;
+  border: 3px solid var(--accent-color);
   color: black;
 }
 
 .degree-card-body {
+  border: 1px solid var(--accent-color);
+  border-top: none;
+  box-shadow: 0 1px 5px var(--accent-color);
   border-radius: 7px;
   margin: 10px;
   transition: all 0.2s ease-in-out;
   width: 100%; 
+}
+
+.degree-card-img:hover,
+.degree-card-body:hover {
+  box-shadow: 0 2px 10px var(--accent-color);
 }

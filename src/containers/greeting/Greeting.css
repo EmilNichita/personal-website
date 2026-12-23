@@ -115,6 +115,17 @@
   transition: all 0.2s ease-in-out;
 }
 
+.contact-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--accent-color);
+}
+
+.contact-button:hover {
+  box-shadow: 0 2px 10px var(--accent-color);
+}
+
 .greeting-handwave {
   width: 12%;
   display: inline-flex;

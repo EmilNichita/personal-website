@@ -1,36 +1,27 @@
-import React from "react";
+import "../tooltip.css";
 import "./SoftwareSkill.css";
-import { OverlayTrigger, Tooltip } from "react-bootstrap";
 
-function SoftwareSkill(props) {
+function SoftwareSkill({ logos }) {
   return (
-    <div>
-      <div className="software-skills-main-div">
-        <ul className="dev-icons">
-          {props.logos.map((logo) => {
-            return (
-              <OverlayTrigger
-                key={logo.skillName}
-                placement={"top"}
-                overlay={
-                  <Tooltip id={`tooltip-top`}>
-                    <strong>{logo.skillName}</strong>
-                  </Tooltip>
-                }
-              >
-                <li className="software-skill-inline" name={logo.skillName}>
-                  <span
-                    className="iconify"
-                    data-icon={logo.fontAwesomeClassname}
-                    style={logo.style}
-                    data-inline="false"
-                  ></span>
-                </li>
-              </OverlayTrigger>
-            );
-          })}
-        </ul>
-      </div>
+    <div className="software-skills-main-div">
+      <ul className="dev-icons">
+        {logos.map((logo) => (
+          <li
+            key={logo.skillName}
+            className="software-skill-inline"
+            data-tooltip={logo.skillName}
+            aria-label={logo.skillName}
+          >
+            <span
+              className="iconify"
+              data-icon={logo.fontAwesomeClassname}
+              style={logo.style}
+              data-inline="false"
+              aria-hidden="true"
+            ></span>
+          </li>
+        ))}
+      </ul>
     </div>
   );
 }
